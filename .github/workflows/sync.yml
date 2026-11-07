@@ -1,0 +1,71 @@
+# Rebuilds the portfolio from my public GitHub repos and deploys it to Pages.
+# Runs every day, on every push to main, and on demand from the Actions tab.
+name: Sync projects and deploy
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # daily at 05:17 UTC (off the hour: GitHub delays :00 jobs)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Each job asks only for what it needs.
+permissions: {}
+
+# Never run two deployments at once; let an in-progress one finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch repos and regenerate data/projects.js
+        run: python3 scripts/sync_projects.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html styles.css main.js _site/
+          mkdir _site/data
+          cp data/projects.js _site/data/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # GitHub disables scheduled workflows in public repos after 60 days without
+  # repository activity, and this workflow never commits. Re-enabling it
+  # through the API on each scheduled run resets that timer.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the daily schedule enabled
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

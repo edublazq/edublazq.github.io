@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eduardo Blázquez | Systems programmer</title>
+  <meta name="description" content="Eduardo Blázquez, junior software engineer from 42 Madrid. Systems programming in C and C++: shells, threads, raycasting and containers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#projects" data-i18n="skip">Skip to projects</a>
+
+  <header class="running">
+    <span>EDUARDO(1)</span>
+    <span class="running-mid" data-i18n="manual">General Commands Manual</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec sec-name" aria-labelledby="h-name">
+      <h2 id="h-name" class="sec-title">NAME</h2>
+      <div class="sec-body">
+        <h1 class="name">eduardo blázquez</h1>
+        <p class="tagline" data-i18n="tagline">junior software engineer who builds systems in C and C++, trained at 42 Madrid.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-synopsis">
+      <h2 id="h-synopsis" class="sec-title">SYNOPSIS</h2>
+      <div class="sec-body">
+        <div class="synopsis" role="group" aria-labelledby="synopsis-hint">
+          <span class="cmd">eduardo</span>
+          <button type="button" class="flag" data-flag="c" aria-pressed="false">[--c]</button>
+          <button type="button" class="flag" data-flag="cpp" aria-pressed="false">[--cpp]</button>
+          <button type="button" class="flag" data-flag="docker" aria-pressed="false">[--docker]</button>
+          <button type="button" class="flag" data-flag="python" aria-pressed="false">[--python]</button>
+          <button type="button" class="flag" data-flag="web" aria-pressed="false">[--web]</button>
+        </div>
+        <p id="synopsis-hint" class="hint" data-i18n="hint">Each flag is a filter. Pick one or more to narrow the projects below.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-desc">
+      <h2 id="h-desc" class="sec-title">DESCRIPTION</h2>
+      <div class="sec-body prose">
+        <p data-i18n="desc1">I like understanding computers from the inside out: how memory is laid out, how processes talk to each other, and what actually happens when two threads want the same resource.</p>
+        <p data-i18n="desc2">At 42 Madrid there are no teachers and no lectures. You learn by building and by having your code reviewed by other students every week. So far I have written a shell, a multithreaded simulation, a raycasting engine and a containerized web stack, all from scratch.</p>
+        <p data-i18n="desc3">I debug with Valgrind, GDB and sanitizers, and I pick up new tools quickly when a project needs them.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects" class="sec-title">PROJECTS</h2>
+      <div class="sec-body">
+        <p class="count" aria-live="polite" id="count"></p>
+        <div id="project-list"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-status">
+      <h2 id="h-status" class="sec-title">STATUS</h2>
+      <div class="sec-body prose">
+        <p class="status"><span class="status-code">0</span> <span data-i18n="status">Open to work.</span></p>
+        <p data-i18n="status2">I am looking for my first role as a junior software engineer in systems, embedded, backend or DevOps, on a team that values solid engineering and mentorship.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-notes">
+      <h2 id="h-notes" class="sec-title">NOTES</h2>
+      <div class="sec-body prose">
+        <!-- Text in data-i18n elements is replaced by STRINGS in main.js; keep it identical to STRINGS.en. -->
+        <p data-i18n="notes1">This page keeps itself up to date. Every day a GitHub Actions workflow I wrote reads my public repositories through the GitHub API, merges them with the descriptions I maintain by hand, and redeploys the site to GitHub Pages. A new repository of mine shows up here the next morning without me touching this page; forks appear once I describe them.</p>
+        <pre class="pipeline" aria-hidden="true">cron 05:17 UTC
+  └─ GitHub API  /users/edublazq/repos
+       └─ sync_projects.py + curated.json
+            └─ data/projects.js
+                 └─ GitHub Pages</pre>
+        <p data-i18n="notes2">The pipeline is a small Python script with no dependencies, plus one workflow file. Both are in this site's repository.</p>
+        <p class="sync-status" id="sync-status" aria-live="polite"></p>
+        <ul class="notes-links">
+          <li><a href="https://github.com/edublazq/edublazq.github.io/blob/main/.github/workflows/sync.yml" data-i18n="notesWorkflow">Read the workflow</a></li>
+          <li><a href="https://github.com/edublazq/edublazq.github.io/blob/main/scripts/sync_projects.py" data-i18n="notesScript">Read the sync script</a></li>
+          <li id="sync-run" hidden><a href="#" data-i18n="notesRun">See the latest run</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-see">
+      <h2 id="h-see" class="sec-title">SEE ALSO</h2>
+      <div class="sec-body">
+        <ul class="see-also">
+          <li><a href="mailto:edu70347@gmail.com">edu70347@gmail.com</a> <span class="see-note" data-i18n="seeEmail">email, the fastest way to reach me</span></li>
+          <li><a href="https://github.com/edublazq">github.com/edublazq</a> <span class="see-note" data-i18n="seeGithub">all source code</span></li>
+          <li><a href="https://www.42madrid.com/">42madrid.com</a> <span class="see-note" data-i18n="seeSchool">the school</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="running">
+    <span>42 Madrid</span>
+    <span class="running-mid" id="updated"></span>
+    <span>EDUARDO(1)</span>
+  </footer>
+
+  <script src="data/projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

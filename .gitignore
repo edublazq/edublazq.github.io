@@ -1,0 +1,13 @@
+# Python bytecode (created when the sync script runs or is imported)
+__pycache__/
+*.pyc
+
+# Build folder the GitHub Actions workflow assembles before deploying
+_site/
+
+# Editor and OS clutter
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
