@@ -207,4 +207,65 @@
   });
 
   applyLang(state.lang);
+  typeTitle();
+
+  // Types "$ man eduardo", then the name, like a terminal opening this page.
+  function typeTitle() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var prompt = document.querySelector(".prompt");
+    var name = document.querySelector(".name");
+    if (!prompt || !name) return;
+
+    // Screen readers get the plain name; the per-letter spans are visual only.
+    var fullName = name.textContent;
+    name.setAttribute("aria-label", fullName);
+
+    var promptChars = split(prompt);
+    var nameChars = split(name);
+    nameChars.forEach(function (c) { c.setAttribute("aria-hidden", "true"); });
+
+    if (reduce) {
+      promptChars.concat(nameChars).forEach(function (c) { c.classList.add("on"); });
+      return;
+    }
+
+    var root = document.documentElement;
+    root.classList.add("typing", "typing-active");
+
+    var queue = promptChars.map(function (c) { return { el: c, wait: 45 }; });
+    nameChars.forEach(function (c, i) { queue.push({ el: c, wait: i === 0 ? 380 : 60 }); });
+
+    var last = null;
+    (function step(i) {
+      if (i >= queue.length) {
+        root.classList.remove("typing-active"); // caret starts blinking, then settles
+        return;
+      }
+      setTimeout(function () {
+        if (last) last.classList.remove("caret");
+        last = queue[i].el;
+        last.classList.add("on", "caret");
+        step(i + 1);
+      }, queue[i].wait);
+    })(0);
+  }
+
+  // Wraps every character of an element's text nodes in a span, keeping child elements.
+  function split(node) {
+    var chars = [];
+    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+      if (child.nodeType === 1) { chars = chars.concat(split(child)); return; }
+      if (child.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      Array.from(child.textContent).forEach(function (ch) {
+        var s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = ch;
+        frag.appendChild(s);
+        chars.push(s);
+      });
+      node.replaceChild(frag, child);
+    });
+    return chars;
+  }
 })();

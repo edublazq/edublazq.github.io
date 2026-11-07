@@ -150,6 +150,37 @@ main {
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
+/* The command that "opened" this manual */
+.prompt {
+  margin: 0 0 0.9rem;
+  font: 400 var(--step-0)/1.4 var(--mono);
+  color: var(--muted);
+}
+.prompt-sign { color: var(--accent); }
+
+/* Typing effect (added by main.js only when motion is allowed).
+   Every character is laid out from the start and only made visible,
+   so the title never reflows while it types. */
+.typing .ch { visibility: hidden; }
+.typing .ch.on { visibility: visible; }
+.caret { position: relative; }
+.caret::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 0.08em;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.06em;
+  background: var(--accent);
+  animation: blink 1s steps(1) 5 forwards;
+}
+.typing-active .caret::after { animation: none; }
+@keyframes blink {
+  50% { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .tagline {
   margin: 1.25rem 0 0;
   font-size: var(--step-1);
@@ -293,7 +324,7 @@ main {
 
 /* The page-load moment: the manual "prints" once, section by section */
 @media (prefers-reduced-motion: no-preference) {
-  .js .sec { animation: print 520ms cubic-bezier(.2,.7,.2,1) both; }
+  .js .sec:not(.sec-name) { animation: print 520ms cubic-bezier(.2,.7,.2,1) both; }
   .js .sec:nth-child(2) { animation-delay: 90ms; }
   .js .sec:nth-child(3) { animation-delay: 160ms; }
   .js .sec:nth-child(n+4) { animation-delay: 220ms; }
