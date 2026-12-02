@@ -66,6 +66,6 @@ jobs:
       actions: write
     steps:
       - name: Keep the daily schedule enabled
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync.yml/enable"
+        run: gh api --silent -X PUT "repos/${{ github.repository }}/actions/workflows/sync.yml/enable"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
